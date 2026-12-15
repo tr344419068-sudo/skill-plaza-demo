@@ -126,6 +126,7 @@
         gap: clamp(18px, 1.55vw, 28px);
       }
       .card {
+        position: relative;
         min-width: 0;
         overflow: hidden;
         border: 1px solid var(--line);
@@ -138,6 +139,132 @@
         transform: translateY(-3px);
         border-color: #cfd3da;
         box-shadow: 0 13px 35px #20242d1a;
+      }
+      .card-menu-wrap {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 6;
+      }
+      .card-menu-trigger {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #ffffffb8;
+        border-radius: 50%;
+        background: #fffffff0;
+        color: #3f444c;
+        box-shadow: 0 8px 20px #20242d1c;
+        backdrop-filter: blur(12px);
+        cursor: pointer;
+        transition: 0.16s ease;
+      }
+      .card-menu-trigger:hover,
+      .card-menu-trigger[aria-expanded="true"] {
+        color: #111318;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 25px #20242d29;
+      }
+      .card-menu-trigger span {
+        display: flex;
+        gap: 3px;
+      }
+      .card-menu-trigger i {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .card-menu-trigger {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-4px);
+      }
+      .card:hover .card-menu-trigger,
+      .card:focus-within .card-menu-trigger,
+      .card-menu-trigger[aria-expanded="true"] {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .card-menu {
+        position: absolute;
+        top: 43px;
+        right: 0;
+        width: 164px;
+        overflow: hidden;
+        padding: 7px;
+        border: 1px solid #e8eaee;
+        border-radius: 17px;
+        background: #fffffff7;
+        box-shadow: 0 20px 55px #20242d2b;
+        backdrop-filter: blur(18px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-5px) scale(0.97);
+        transform-origin: top right;
+        transition:
+          opacity 0.14s ease,
+          transform 0.14s ease,
+          visibility 0.14s;
+      }
+      .card-menu-wrap:hover .card-menu,
+      .card-menu-wrap:focus-within .card-menu,
+      .card-menu.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      .card-menu button {
+        width: 100%;
+        min-height: 42px;
+        border: 0;
+        border-radius: 11px;
+        background: transparent;
+        color: #31353c;
+        text-align: left;
+        padding: 0 12px;
+        font-size: 14px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .card-menu button:hover,
+      .card-menu button:focus-visible {
+        outline: 0;
+        background: #f0f1f3;
+      }
+      .card-menu .danger {
+        color: #ba3f49;
+      }
+      .delete-confirm {
+        padding: 8px;
+      }
+      .delete-confirm p {
+        margin: 0 0 12px;
+        color: #383c43;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .delete-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .delete-actions button {
+        min-height: 36px;
+        text-align: center;
+        padding: 0 8px;
+      }
+      .delete-actions .confirm-delete {
+        background: #b9434d;
+        color: #fff;
+      }
+      .delete-actions .confirm-delete:hover,
+      .delete-actions .confirm-delete:focus-visible {
+        background: #a73842;
       }
       .cover {
         position: relative;
@@ -259,6 +386,25 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        min-width: 0;
+      }
+      .owner-copy {
+        min-width: 0;
+        display: grid;
+        gap: 2px;
+      }
+      .owner-copy strong {
+        max-width: 112px;
+        overflow: hidden;
+        color: #737983;
+        font-size: 12px;
+        font-weight: 620;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .owner-copy time {
+        color: #a0a5ad;
+        font-size: 10px;
       }
       .avatar {
         width: 24px;
@@ -270,6 +416,55 @@
         font-weight: 700;
         color: #fff;
         background: linear-gradient(145deg, #d65b63, #325d75);
+      }
+      .engagement {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .reaction-button {
+        min-width: 43px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 0;
+        border-radius: 9px;
+        padding: 0 7px;
+        background: transparent;
+        color: #9298a1;
+        cursor: pointer;
+        transition: 0.15s ease;
+      }
+      .reaction-button:hover {
+        background: #f2f3f5;
+        color: #555c66;
+      }
+      .reaction-button[aria-pressed="true"] {
+        background: #eef0f2;
+        color: #1c2026;
+      }
+      .reaction-button svg {
+        width: 17px;
+        height: 17px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+      .reaction-button[aria-pressed="true"] svg {
+        fill: currentColor;
+      }
+      .reaction-button span {
+        min-width: 1ch;
+        color: currentColor;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
       }
       .empty {
         display: none;
@@ -319,6 +514,11 @@
         }
       }
       @media (max-width: 639px) {
+        .card-menu-trigger {
+          opacity: 1;
+          pointer-events: auto;
+          transform: none;
+        }
         .page {
           padding: 0 16px 40px;
         }
@@ -717,7 +917,7 @@
       >
         <div class="dialog-heading">
           <div>
-            <p class="eyebrow">分享你的发现</p>
+            <p class="eyebrow" id="dialog-eyebrow">分享你的发现</p>
             <h2 id="upload-dialog-title">上传工具</h2>
           </div>
           <button
@@ -825,7 +1025,9 @@
             <div class="dialog-actions">
               <button class="secondary-button" id="cancel-upload" type="button">
                 取消</button
-              ><button class="primary-button" type="submit">上传工具</button>
+              ><button class="primary-button" id="submit-tool" type="submit">
+                上传工具
+              </button>
             </div>
           </div>
         </form>
@@ -855,6 +1057,13 @@
           "10月14日更新",
           1,
           100,
+          "",
+          "ecommerce-set",
+          2329,
+          418,
+          false,
+          false,
+          "https://example.com/tools/ecommerce-set",
         ],
         [
           "品牌 Logo 设计专家",
@@ -865,6 +1074,13 @@
           "10月13日更新",
           1,
           95,
+          "",
+          "brand-logo",
+          1846,
+          356,
+          false,
+          false,
+          "https://example.com/tools/brand-logo",
         ],
         [
           "电商详情页设计专家",
@@ -875,6 +1091,13 @@
           "10月12日更新",
           1,
           90,
+          "",
+          "ecommerce-detail",
+          1568,
+          297,
+          false,
+          false,
+          "https://example.com/tools/ecommerce-detail",
         ],
         [
           "全品类带货视频助手",
@@ -885,6 +1108,13 @@
           "10月11日更新",
           1,
           85,
+          "",
+          "commerce-video",
+          1243,
+          221,
+          false,
+          false,
+          "https://example.com/tools/commerce-video",
         ],
         [
           "故事板创意专家",
@@ -895,6 +1125,13 @@
           "10月10日更新",
           1,
           80,
+          "",
+          "storyboard",
+          986,
+          176,
+          false,
+          false,
+          "https://example.com/tools/storyboard",
         ],
         [
           "社媒营销专家",
@@ -905,6 +1142,13 @@
           "10月9日更新",
           1,
           75,
+          "",
+          "social-marketing",
+          864,
+          143,
+          false,
+          false,
+          "https://example.com/tools/social-marketing",
         ],
         [
           "海报助手",
@@ -915,6 +1159,13 @@
           "10月8日更新",
           1,
           70,
+          "",
+          "poster-helper",
+          741,
+          126,
+          false,
+          false,
+          "https://example.com/tools/poster-helper",
         ],
         [
           "字体设计专家",
@@ -925,6 +1176,13 @@
           "9月28日更新",
           1,
           65,
+          "",
+          "type-design",
+          619,
+          104,
+          false,
+          false,
+          "https://example.com/tools/type-design",
         ],
         [
           "用户访谈追问卡",
@@ -935,6 +1193,13 @@
           "10月14日更新",
           0,
           40,
+          "",
+          "interview-prompts",
+          438,
+          82,
+          false,
+          false,
+          "https://example.com/tools/interview-prompts",
         ],
         [
           "服务蓝图整理助手",
@@ -945,6 +1210,13 @@
           "10月13日更新",
           0,
           35,
+          "",
+          "service-blueprint",
+          376,
+          69,
+          false,
+          false,
+          "https://example.com/tools/service-blueprint",
         ],
       ];
       const palettes = [
@@ -954,11 +1226,15 @@
         ["#dff1ea", "#236c58", "#173c32"],
         ["#eee6ff", "#6e4bd8", "#33245f"],
       ];
-      let category = "";
+      let category = "",
+        openMenuId = "",
+        pendingDeleteId = "",
+        editingSkillId = "";
       const $ = (s) => document.querySelector(s),
         grid = $("#grid"),
         empty = $("#empty");
-      let coverPreviewUrl = "";
+      let coverPreviewUrl = "",
+        coverPreviewOwned = false;
       function hash(s) {
         return [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 0);
       }
@@ -982,6 +1258,18 @@
             })[char],
         );
       }
+      function findSkill(id) {
+        return skills.find((skill) => skill[9] === id);
+      }
+      function formatCount(value) {
+        if (value >= 10000) return `${(value / 10000).toFixed(1)}万`;
+        return String(value);
+      }
+      function reactionIcon(kind) {
+        return kind === "like"
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10.3 12 3.5c.5-1 2-.6 2 .5v4.3h4.8c1.4 0 2.4 1.3 2 2.6l-1.8 7a2.5 2.5 0 0 1-2.4 1.9H8.5m0-9.5v9.5H4.8c-1 0-1.8-.8-1.8-1.8v-5.9c0-1 .8-1.8 1.8-1.8h3.7Z"/></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8c0-1 .8-1.8 1.8-1.8h7.4c1 0 1.8.8 1.8 1.8v16l-5.5-3.5-5.5 3.5v-16Z"/></svg>';
+      }
       function renderCats() {
         $("#categories").innerHTML = cats
           .map(
@@ -999,18 +1287,94 @@
               owner = [...s[4]][0],
               image = s[8]
                 ? `<img class="cover-uploaded" src="${escapeHtml(s[8])}" alt="">`
-                : "";
-            return `<article class="card"><div class="cover" style="--bg:${p[0]};--accent:${p[1]};--cover-ink:${p[2]}">${image}<span class="tag">${escapeHtml(s[3])}</span><strong class="initials">${escapeHtml(initials(s[0]))}</strong><span class="cover-name">${escapeHtml(s[0])}</span><span class="orbit"></span></div><div class="copy"><h2>${escapeHtml(s[0])}</h2><p>${escapeHtml(s[1])}</p><footer><span class="owner"><span class="avatar">${escapeHtml(owner)}</span>${escapeHtml(s[4])}</span><time>${escapeHtml(s[5])}</time></footer></div></article>`;
+                : "",
+              isOpen = openMenuId === s[9],
+              isConfirming = pendingDeleteId === s[9],
+              menuContent = isConfirming
+                ? `<div class="delete-confirm"><p>确认删除这个工具？</p><div class="delete-actions"><button type="button" data-action="cancel-delete" data-id="${escapeHtml(s[9])}">取消</button><button class="confirm-delete" type="button" data-action="confirm-delete" data-id="${escapeHtml(s[9])}">删除</button></div></div>`
+                : `<button type="button" data-action="edit" data-id="${escapeHtml(s[9])}">编辑工具</button><button class="danger" type="button" data-action="delete" data-id="${escapeHtml(s[9])}">删除工具</button>`,
+              menu = `<div class="card-menu-wrap"><button class="card-menu-trigger" type="button" data-action="menu" data-id="${escapeHtml(s[9])}" aria-label="更多工具操作" aria-expanded="${isOpen}"><span aria-hidden="true"><i></i><i></i><i></i></span></button><div class="card-menu${isOpen ? " is-open" : ""}" role="menu">${menuContent}</div></div>`,
+              likeLabel = s[12] ? "取消点赞" : "点赞",
+              favoriteLabel = s[13] ? "取消收藏" : "收藏";
+            return `<article class="card" data-skill-id="${escapeHtml(s[9])}">${menu}<div class="cover" style="--bg:${p[0]};--accent:${p[1]};--cover-ink:${p[2]}">${image}<span class="tag">${escapeHtml(s[3])}</span><strong class="initials">${escapeHtml(initials(s[0]))}</strong><span class="cover-name">${escapeHtml(s[0])}</span><span class="orbit"></span></div><div class="copy"><h2>${escapeHtml(s[0])}</h2><p>${escapeHtml(s[1])}</p><footer><span class="owner"><span class="avatar">${escapeHtml(owner)}</span><span class="owner-copy"><strong>${escapeHtml(s[4])}</strong><time>${escapeHtml(s[5])}</time></span></span><span class="engagement"><button class="reaction-button" type="button" data-action="like" data-id="${escapeHtml(s[9])}" aria-label="${likeLabel}" aria-pressed="${s[12]}">${reactionIcon("like")}<span>${formatCount(s[10])}</span></button><button class="reaction-button" type="button" data-action="favorite" data-id="${escapeHtml(s[9])}" aria-label="${favoriteLabel}" aria-pressed="${s[13]}">${reactionIcon("favorite")}<span>${formatCount(s[11])}</span></button></span></footer></div></article>`;
           })
           .join("");
         empty.style.display = rows.length ? "none" : "block";
         grid.style.display = rows.length ? "grid" : "none";
         renderCats();
       }
+      function closeCardMenu() {
+        if (!openMenuId && !pendingDeleteId) return;
+        openMenuId = "";
+        pendingDeleteId = "";
+        render();
+      }
+      function toggleReaction(id, kind) {
+        let skill = findSkill(id),
+          stateIndex = kind === "like" ? 12 : 13,
+          countIndex = kind === "like" ? 10 : 11;
+        if (!skill) return;
+        skill[stateIndex] = !skill[stateIndex];
+        skill[countIndex] = Math.max(
+          0,
+          skill[countIndex] + (skill[stateIndex] ? 1 : -1),
+        );
+        render();
+      }
+      function startEditSkill(id) {
+        let skill = findSkill(id);
+        if (!skill) return;
+        openMenuId = "";
+        pendingDeleteId = "";
+        openUploadDialog(skill);
+      }
+      function requestDeleteSkill(id) {
+        if (!findSkill(id)) return;
+        openMenuId = id;
+        pendingDeleteId = id;
+        render();
+      }
+      function cancelDeleteSkill() {
+        pendingDeleteId = "";
+        render();
+      }
+      function confirmDeleteSkill(id) {
+        let index = skills.findIndex((skill) => skill[9] === id);
+        if (index < 0) return;
+        let removedCover = skills[index][8];
+        if (removedCover?.startsWith("blob:")) URL.revokeObjectURL(removedCover);
+        skills.splice(index, 1);
+        openMenuId = "";
+        pendingDeleteId = "";
+        render();
+        showToast("工具已删除，刷新页面后重置", true);
+      }
+      grid.onclick = (event) => {
+        let control = event.target.closest("[data-action]");
+        if (!control) return;
+        let { action, id } = control.dataset;
+        if (action === "menu") {
+          openMenuId = openMenuId === id ? "" : id;
+          pendingDeleteId = "";
+          render();
+        } else if (action === "like" || action === "favorite") {
+          toggleReaction(id, action);
+        } else if (action === "edit") {
+          startEditSkill(id);
+        } else if (action === "delete") {
+          requestDeleteSkill(id);
+        } else if (action === "cancel-delete") {
+          cancelDeleteSkill();
+        } else if (action === "confirm-delete") {
+          confirmDeleteSkill(id);
+        }
+      };
       $("#categories").onclick = (e) => {
         let b = e.target.closest("[data-cat]");
         if (b) {
           category = b.dataset.cat;
+          openMenuId = "";
+          pendingDeleteId = "";
           render();
         }
       };
@@ -1074,8 +1438,10 @@
         return !first;
       }
       function removeCoverPreview() {
-        if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+        if (coverPreviewUrl && coverPreviewOwned)
+          URL.revokeObjectURL(coverPreviewUrl);
         coverPreviewUrl = "";
+        coverPreviewOwned = false;
         $("#skill-cover").value = "";
         $("#cover-image").src = "";
         $("#cover-image").hidden = true;
@@ -1092,8 +1458,38 @@
         $("#description-count").textContent = "0";
         updateUploadPreview();
       }
-      function openUploadDialog() {
+      function openUploadDialog(skill) {
         resetUploadForm();
+        openMenuId = "";
+        pendingDeleteId = "";
+        editingSkillId = skill?.[9] || "";
+        $("#dialog-eyebrow").textContent = editingSkillId
+          ? "更新工具信息"
+          : "分享你的发现";
+        $("#upload-dialog-title").textContent = editingSkillId
+          ? "编辑工具"
+          : "上传工具";
+        $("#submit-tool").textContent = editingSkillId
+          ? "保存修改"
+          : "上传工具";
+        if (editingSkillId) {
+          $("#skill-name").value = skill[0];
+          $("#skill-description").value = skill[1];
+          $("#skill-category").value = skill[2];
+          $("#skill-url").value = skill[14];
+          $("#name-count").textContent = [...skill[0]].length;
+          $("#description-count").textContent = [...skill[1]].length;
+          coverPreviewUrl = skill[8] || "";
+          coverPreviewOwned = false;
+          if (coverPreviewUrl) {
+            $("#cover-image").src = coverPreviewUrl;
+            $("#cover-image").hidden = false;
+            $("#preview-copy").hidden = true;
+            $("#remove-cover").hidden = false;
+            $("#choose-cover").textContent = "替换封面";
+          }
+          updateUploadPreview();
+        }
         $("#upload-dialog").hidden = false;
         document.body.classList.add("dialog-open");
         requestAnimationFrame(() => $("#skill-name").focus());
@@ -1103,6 +1499,7 @@
         $("#upload-dialog").hidden = true;
         document.body.classList.remove("dialog-open");
         resetUploadForm();
+        editingSkillId = "";
         $("#upload").focus();
       }
       function handleCoverChange(event) {
@@ -1119,8 +1516,10 @@
           event.target.value = "";
           return;
         }
-        if (coverPreviewUrl) URL.revokeObjectURL(coverPreviewUrl);
+        if (coverPreviewUrl && coverPreviewOwned)
+          URL.revokeObjectURL(coverPreviewUrl);
         coverPreviewUrl = URL.createObjectURL(file);
+        coverPreviewOwned = true;
         $("#cover-image").src = coverPreviewUrl;
         $("#cover-image").hidden = false;
         $("#preview-copy").hidden = true;
@@ -1132,7 +1531,37 @@
         if (!validateUploadForm()) return;
         let categoryId = $("#skill-category").value,
           categoryName = $("#skill-category").selectedOptions[0].textContent,
-          submittedCover = coverPreviewUrl;
+          submittedCover = coverPreviewUrl,
+          targetUrl = $("#skill-url").value.trim();
+        if (editingSkillId) {
+          let skill = findSkill(editingSkillId);
+          if (!skill) {
+            closeUploadDialog();
+            return;
+          }
+          let previousCover = skill[8];
+          skill[0] = $("#skill-name").value.trim();
+          skill[1] = $("#skill-description").value.trim();
+          skill[2] = categoryId;
+          skill[3] = categoryName;
+          skill[5] = "刚刚更新";
+          skill[7] = Date.now();
+          skill[8] = submittedCover;
+          skill[14] = targetUrl;
+          if (
+            previousCover &&
+            previousCover !== submittedCover &&
+            previousCover.startsWith("blob:")
+          )
+            URL.revokeObjectURL(previousCover);
+          coverPreviewUrl = "";
+          coverPreviewOwned = false;
+          category = "";
+          render();
+          closeUploadDialog();
+          showToast("工具修改已保存，刷新页面后重置", true);
+          return;
+        }
         skills.unshift([
           $("#skill-name").value.trim(),
           $("#skill-description").value.trim(),
@@ -1143,8 +1572,15 @@
           0,
           Date.now(),
           submittedCover,
+          `demo-${Date.now()}`,
+          0,
+          0,
+          false,
+          false,
+          targetUrl,
         ]);
         coverPreviewUrl = "";
+        coverPreviewOwned = false;
         category = "";
         render();
         closeUploadDialog();
@@ -1158,7 +1594,7 @@
             `<option value="${id}">${name}</option>`,
           ),
         );
-      $("#upload").onclick = openUploadDialog;
+      $("#upload").onclick = () => openUploadDialog();
       $("#close-dialog").onclick = closeUploadDialog;
       $("#cancel-upload").onclick = closeUploadDialog;
       $("#skill-form").onsubmit = handleUploadSubmit;
@@ -1175,9 +1611,14 @@
       $("#upload-dialog").onmousedown = (e) => {
         if (e.target === $("#upload-dialog")) closeUploadDialog();
       };
+      document.addEventListener("click", (e) => {
+        if (openMenuId && !e.target.closest(".card-menu-wrap"))
+          closeCardMenu();
+      });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !$("#upload-dialog").hidden)
-          closeUploadDialog();
+        if (e.key !== "Escape") return;
+        if (!$("#upload-dialog").hidden) closeUploadDialog();
+        else closeCardMenu();
       });
       render();
     </script>
